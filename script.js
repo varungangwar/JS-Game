@@ -65,13 +65,11 @@ function checkCollision(head) {
   ) {
     return true;
   }
-
   for (let segment of snake) {
     if (head.x === segment.x && head.y === segment.y) {
       return true;
     }
   }
-
   return false;
 }
 
@@ -88,3 +86,40 @@ function generateFood() {
     );
   }
 }
+function changeDirection(event) {  // will only work when any of the key is pressed.
+  const key = event.key;
+
+  if (key === "ArrowUp" && direction.y === 0) {
+    direction = { x: 0, y: -1 };
+  } else if (key === "ArrowDown" && direction.y === 0) {
+    direction = { x: 0, y: 1 };
+  } else if (key === "ArrowLeft" && direction.x === 0) {
+    direction = { x: -1, y: 0 };
+  } else if (key === "ArrowRight" && direction.x === 0) {
+    direction = { x: 1, y: 0 };
+  }
+}
+function startGame() {
+  createBoard();
+  generateFood();
+  draw();
+  gameInterval = setInterval(moveSnake, speed);
+}
+function endGame() {
+  clearInterval(gameInterval);
+  gameOverScreen.classList.remove("hidden");
+}
+function restartGame() {
+  snake = [
+    { x: 10, y: 10 },
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+  direction = { x: 1, y: 0 };
+  score = 0;
+  scoreDisplay.textContent = score;
+  gameOverScreen.classList.add("hidden");
+  startGame();
+}
+document.addEventListener("keydown", changeDirection);
+startGame();
