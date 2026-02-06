@@ -4,9 +4,9 @@ const scoreDisplay = document.getElementById("score");
 const gameOverScreen = document.getElementById("game-over");
 
 let snake = [
-  { x: 10, y: 10 }, // yaha se snake ki position start hogi   x---column y----row
-  { x: 9, y: 10 }, // snake ka middle part  // snake will move horizontally right
-  { x: 8, y: 10 }  // snake ki tail
+  { x: 10, y: 10 }, //snake's head will start from here 
+  { x: 9, y: 10 }, //starting position will be horizontal and moving towards right
+  { x: 8, y: 10 }  //snake's tail
 ];
 let direction = { x: 1, y: 0 };
 let food = {};
@@ -24,7 +24,7 @@ function createBoard() {
 }
 function draw() {
   const cells = document.querySelectorAll(".cell");
-  cells.forEach(cell => cell.className = "cell");
+  cells.forEach(cell => cell.className = "cell");  // Clear previous snake and food positions
 
   snake.forEach((segment, index) => {
     const cellIndex = segment.y * boardSize + segment.x;  //convert the 2d array into 1d index
@@ -37,7 +37,7 @@ function draw() {
     const foodIndex = food.y * boardSize + food.x;
   cells[foodIndex].classList.add("food");
 }
-function moveSnake() { // used gpt for the formula
+function moveSnake() { 
   const head = { 
     x: snake[0].x + direction.x,
     y: snake[0].y + direction.y
@@ -80,10 +80,18 @@ function generateFood() {
       x: Math.floor(Math.random() * boardSize),
       y: Math.floor(Math.random() * boardSize)
     };
-
-    valid = !snake.some(
-      segment => segment.x === food.x && segment.y === food.y
-    );
+    // check that the food should not be generated on the snake's body
+    // valid = !snake.some(
+    //    segment => segment.x === food.x && segment.y === food.y
+    //  );
+    valid = true;
+    // Check if food is on snake body
+    for (let i = 0; i < snake.length; i++) {
+      if (snake[i].x === food.x && snake[i].y === food.y) {
+        valid = false;   // Invalid → regenerate
+        break;
+      }
+    }  
   }
 }
 function changeDirection(event) {  // will only work when any of the key is pressed.
